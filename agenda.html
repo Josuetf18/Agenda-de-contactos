@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda LocalStorage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mi Agenda de Contactos</h1>
+
+        <form id="contacto-form">
+            <input type="hidden" id="edit-index">
+            <input type="text" id="nombre" placeholder="Nombre de la Persona" required>
+            <input type="text" id="direccion" placeholder="Dirección" required>
+            <input type="tel" id="telefono" placeholder="Teléfono" required>
+            <input type="email" id="email" placeholder="Correo electrónico" required>
+            <input type="url" id="foto" placeholder="URL de fotografía (ej: https://...)" required>
+            <button type="submit" id="btn-save">Guardar Contacto</button>
+        </form>
+
+        <hr>
+
+        <div class="search-section">
+            <div class="search-controls">
+                <label for="criterio">Buscar por:</label>
+                <select id="criterio">
+                    <option value="nombre">Nombre</option>
+                    <option value="direccion">Dirección</option>
+                    <option value="telefono">Teléfono</option>
+                    <option value="email">Correo electrónico</option>
+                </select>
+                <input type="text" id="buscar" placeholder="Escribe para buscar...">
+            </div>
+            <button onclick="limpiarAgenda()" class="btn-danger">Limpiar Agenda</button>
+        </div>
+
+        <div id="lista-contactos" class="grid-contactos"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
